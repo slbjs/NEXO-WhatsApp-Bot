@@ -18,10 +18,10 @@ The bot runs only while the PC is on, awake and online.
 
 Windows (PowerShell):
 ```powershell
-winget install OpenJS.NodeJS.LTS
-winget install Python.Python.3.12
-winget install Gyan.FFmpeg
-winget install Git.Git
+winget install --id OpenJS.NodeJS.LTS -e --source winget
+winget install --id Python.Python.3.12 -e --source winget
+winget install --id Gyan.FFmpeg -e --source winget
+winget install --id Git.Git -e --source winget
 ```
 Close and reopen PowerShell, then check `node -v` (22 or newer), `python --version` and `ffmpeg -version`.
 
