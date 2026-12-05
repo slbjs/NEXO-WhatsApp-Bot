@@ -2,7 +2,7 @@
 
 Group management, moderation, security, AI and media downloads over WhatsApp Web (Baileys), with MongoDB.
 
-**Created by Claude (Anthropic AI) for Pasindu.**
+**Created by Claude (Anthropic AI)**
 
 > Baileys is an **unofficial** WhatsApp integration. WhatsApp can restrict or ban numbers that use it.
 > Use a spare number, not your main one.
