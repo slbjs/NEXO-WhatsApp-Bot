@@ -34,8 +34,8 @@ string, or install MongoDB Community Server on the PC and use `mongodb://127.0.0
 
 **3. Get the bot**
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git nexo
-cd nexo
+git clone https://github.com/slbjs/NEXO-WhatsApp-Bot.git nexo
+cd Nexo-WhataApp-Bot
 npm install --omit=dev
 ```
 
