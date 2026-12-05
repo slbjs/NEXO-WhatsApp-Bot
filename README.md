@@ -10,6 +10,70 @@ Group management, moderation, security, AI and media downloads over WhatsApp Web
 ## Requirements
 Node.js 22+, Python 3.10+, FFmpeg, MongoDB (local or Atlas), PM2.
 
+## Run on a PC (local)
+
+The bot runs only while the PC is on, awake and online.
+
+**1. Install the programs**
+
+Windows (PowerShell):
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+winget install Git.Git
+```
+Close and reopen PowerShell, then check `node -v` (22 or newer), `python --version` and `ffmpeg -version`.
+
+Linux (Ubuntu): use the first block of commands in the VPS section below.
+
+macOS (Homebrew): `brew install node python ffmpeg git`
+
+**2. Database:** create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster and copy its connection
+string, or install MongoDB Community Server on the PC and use `mongodb://127.0.0.1:27017/nexo`.
+
+**3. Get the bot**
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git nexo
+cd nexo
+npm install --omit=dev
+```
+
+**4. Set up Python and settings**
+
+Windows (PowerShell):
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+copy .env.example .env
+notepad .env
+```
+
+Linux / macOS:
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+nano .env
+```
+
+In `.env` set:
+```
+MONGODB_URI=your connection string
+BOT_OWNER_NUMBER=947XXXXXXXX
+PYTHON_BIN=C:\Users\YOU\nexo\.venv\Scripts\python.exe
+```
+On Linux or macOS, `PYTHON_BIN` is the full path to `.venv/bin/python`.
+
+**5. Start**
+```bash
+npm start
+```
+Scan the QR with the phone: *WhatsApp > Linked devices > Link a device*. Press Ctrl+C to stop.
+Later, open the folder and run `npm start` again; no new scan is needed.
+
+Optional automatic restart: `npm i -g pm2`, then `pm2 start ecosystem.config.cjs` and `pm2 logs nexo`.
+
 ## Run on an Android phone (Termux)
 
 The bot runs inside Ubuntu in Termux, because some libraries it needs do not install on plain Termux.
@@ -179,6 +243,7 @@ Tested automatically: every command's handler with a **simulated WhatsApp socket
 Baileys message building; yt-dlp + FFmpeg against a local test file; stickers; queue, timeout, URL blocking.
 
 **Not tested** (check these yourself):
+- [ ] The PC steps, especially on Windows and macOS
 - [ ] The Android (Termux) steps and pairing-code login
 - [ ] QR login, session reuse after restart, reconnect after a network drop
 - [ ] `.kick .add .promote .demote .ban` in a real group
